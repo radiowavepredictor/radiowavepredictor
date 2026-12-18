@@ -4,7 +4,7 @@ from numpy.random import RandomState
 from common import create_model
 from common import ExperimentsSaver
 from common import RnnConfig,SaveConfig
-from function import make_rice_shadow_pathloss_learning_dataset,predict_multiple_waves
+from rnn_function import make_rice_shadow_pathloss_learning_dataset,predict_multiple_waves
 from configs.schema import SimulationConfig
 from configs.grid_cfg import PARAMS_LIST,N_JOBS
 

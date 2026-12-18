@@ -18,6 +18,8 @@ RNN_CLASS_MAP = {
     "LSTM": LSTM,
 }
 
+
+
 class OptimizerType(str,Enum):
     Adam = "Adam"
     AdamW = "AdamW"

@@ -7,29 +7,43 @@ from pathlib import Path
 
 from common.registory import RNN_CLASS_MAP,OPTIMIZER_MAP,RNNType,OptimizerType
 
-class RnnConfig(BaseModel):     #TODO 後でmodelconfigに変更
+class ModelConfig(BaseModel):     #TODO 後でmodelconfigに変更
     model_config={'frozen':True}
-    
-    rnn_type:RNNType
+
+
     optimizer_type:OptimizerType
     in_features:int
     out_steps_num:int
     input_len:int
-    hidden_nums:list[int]
     batch_size:int
     predict_batch_size:int
     epochs:int
     learning_rate:float
     patience:int
-    
-    
-    @property
-    def rnn_class(self) -> Layer:
-        return RNN_CLASS_MAP[self.rnn_type.value]
+
         
     @property
     def optimizer_class(self) -> Type[Optimizer]:
         return OPTIMIZER_MAP[self.optimizer_type.value]
+
+
+
+class RnnConfig(ModelConfig):
+     rnn_type:RNNType
+     hidden_nums:list [int]
+
+     @property
+     def rnn_class(self) -> Layer:
+        return RNN_CLASS_MAP[self.rnn_type.value]
+
+
+
+class TransformerConfig(ModelConfig):
+    d_model:int
+    num_heads:int
+    key_dim:int
+
+
 
 class SaveConfig(BaseModel):
     model_config={'frozen':True}

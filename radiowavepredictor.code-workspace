@@ -2,6 +2,12 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "sin_test"
+		},
+		{
+			"path": "../radiowavepredictor_3gpp"
 		}
 	]
 }

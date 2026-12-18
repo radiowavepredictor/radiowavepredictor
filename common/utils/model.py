@@ -11,7 +11,7 @@ from keras.callbacks import EarlyStopping
 from keras.utils import timeseries_dataset_from_array
 
 from common.schema.config import RnnConfig
-from common.utils.func import predict_plot_setting
+from common.utils.rnn_func import predict_plot_setting
 
 
 def create_model(
@@ -21,9 +21,10 @@ def create_model(
     verbose=1,  # ログの表示設定
 ):
 
-    model = Sequential()
-    model.add(Input(shape=(rnn_cfg.input_len, rnn_cfg.in_features)))
+    model = Sequential() #これから層を順番に追加してモデルを作成
+    model.add(Input(shape=(rnn_cfg.input_len, rnn_cfg.in_features))) #入力データの形式が時系列の長さ×特徴量と定義
 
+#実際にRNNを追加しているところ
     for hidden_num in rnn_cfg.hidden_nums[:-1]:
         model.add(rnn_cfg.rnn_class(hidden_num, return_sequences=True))
         # model.add(USE_RNN_LAYER(hidden_num, return_sequences=True,kernel_regularizer=l2(1e-5))) L2正則化をするときはこっちを使う(間違ってるかも)

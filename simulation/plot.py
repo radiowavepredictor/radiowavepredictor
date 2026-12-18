@@ -6,8 +6,8 @@ import yaml
 from common.utils.func import predict_plot_setting
 
 
-run_id_in_50="d85e82172a6c44f098d6c0cb2b21cf87"
-run_id_in_100="accea4c18ccf48ffbfbf3b57323e15a5"
+run_id_in_50="9cecd347fea54fd7b3b0b514fe179795"
+run_id_in_100="861bc91a2e88437fbf5a44e97ba4c59b"
 
 # ============================================================
 # grid_cfg.yaml を読み込む

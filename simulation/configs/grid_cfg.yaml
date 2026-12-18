@@ -5,7 +5,7 @@ params:
     data_num: 4000 #一つのデータセットのデータ数
     data_set_num: 16 #作成するデータセットの数(測定におけるコース数)
     l: 30 # 多重波の数
-    delta_d: 0.025 #サンプル間隔[m]   #元値　0.03925
+    delta_d: 0.0025 #サンプル間隔[m]   #元値　0.03925   0.025
     c: 3e8  # 光速 [m/s]
     f: 1.298e9  # キャリア周波数 [Hz]
     r: 1  # 反射波の振幅
@@ -21,10 +21,10 @@ params:
     rnn_type: SimpleRNN
     optimizer_type: Adam
     in_features: 1 #入力特徴量の数(入力するデータが何種類あるか)
-    input_len: [50,100]
+    input_len: 100 #[50,100]
     hidden_nums: 
       - [16,8]
-    out_steps_num: 1 #何点予測するか
+    out_steps_num: 5 #何点予測するか
     batch_size: 128
     predict_batch_size: 64
     epochs: 300
@@ -35,7 +35,7 @@ params:
   save:
     recursive_num: 500 #再帰予測で予測する回数(現状使ってない)
     plot_start: 100 #予測結果のグラフの表示スタート開始位置
-    plot_range: 50 #グラフとして表示する範囲
+    plot_range: 100 #グラフとして表示する範囲
 
     use_mlflow: true #mlflowを使うかどうか(mlflowが使えない環境ではFalseを指定)
     experiment_name: simu-rice-shadow-pathloss-1

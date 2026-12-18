@@ -2,7 +2,7 @@ from ruamel.yaml import YAML
 from itertools import product
 from pathlib import Path
 
-from common.utils.func import build_section_grid
+from common.utils.rnn_func import build_section_grid
 from common import RnnConfig,SaveConfig
 
 from .schema import SimulationConfig
