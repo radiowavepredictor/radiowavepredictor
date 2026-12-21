@@ -1,7 +1,7 @@
 import numpy as np
 from numpy.random import RandomState
 
-from common.utils.tra_func import  mw_to_dbm
+from common.utils.rnn_func import  mw_to_dbm
 from configs.fading_schema import RiceConfig,LosConfig,NLosConfig
 
 

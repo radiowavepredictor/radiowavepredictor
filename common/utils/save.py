@@ -6,7 +6,7 @@ import numpy as np
 from typing import Any
 from urllib.parse import unquote, urlparse
 
-from common.utils.tra_func import flatten_dict, to_yaml_safe
+from common.utils.rnn_func import flatten_dict, to_yaml_safe
 from common.schema.config import SaveConfig
 
 def save_dict_recursively(d: dict, base_path: Path, suffix: str):
